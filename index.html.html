@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Iqra’ Ceria – Prototipe Interaktif</title>
+<meta name="claude:search" content="Prototipe interaktif aplikasi mobile belajar membaca bahasa Arab untuk siswa madrasah. Anda mengetuk tombol untuk berpindah antara 10 layar: onboarding, beranda, materi, bacaan berharakat, latihan, umpan balik, progres, pengaturan aksesibilitas, dan kamus benda AR. Tampilan hijau dan emas seperti bingkai ponsel. Mirip prototipe Figma.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--fg:#17201b;--mute:#4d5d54;--pri:#1f5c3f;--onpri:#fff;--gold:#c8a24a;--soft:#e3f1e8;--line:#b9c9bf;--hl:#ffe27a;--bad:#a3321f;--ar:26px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#16251d;--fg:#eef4f0;--mute:#a9bbb0;--pri:#5fbf8c;--onpri:#08140d;--soft:#1d3327;--line:#35503f;--hl:#6b5a14;--bad:#ff9d8a}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#16251d;--fg:#eef4f0;--mute:#a9bbb0;--pri:#5fbf8c;--onpri:#08140d;--soft:#1d3327;--line:#35503f;--hl:#6b5a14;--bad:#ff9d8a}
+:root[data-hc="1"]{--bg:#000;--card:#000;--fg:#fff;--mute:#fff;--pri:#ffd84a;--onpri:#000;--soft:#000;--line:#fff;--hl:#ffd84a;--bad:#ff8a7a}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:16px/1.45 Nunito,Arial,sans-serif}
+.ar{font-family:Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;font-size:var(--ar);line-height:1.8}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;max-width:430px;margin:0 auto}
+.jump button{flex:none;min-width:34px;height:34px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:17px;font:700 13px Nunito,Arial,sans-serif;cursor:pointer}
+.jump button[aria-current="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.phone{max-width:390px;margin:4px auto 24px;background:var(--card);border:2px solid var(--line);border-radius:28px;min-height:690px;display:flex;flex-direction:column;overflow:hidden}
+.bar{background:var(--pri);color:var(--onpri);padding:14px 16px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.bar button{background:none;border:0;color:inherit;font:700 14px Nunito,Arial,sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.body{flex:1;padding:16px}
+.scr[hidden]{display:none}
+h2{font-size:19px;margin:0 0 4px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:13px}
+.btn{display:block;width:100%;min-height:48px;border:2px solid var(--pri);background:var(--pri);color:var(--onpri);border-radius:12px;font:800 16px Nunito,Arial,sans-serif;margin-top:10px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--pri)}
+.card{border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.gold{border-color:var(--gold)}
+.meter{height:8px;border-radius:4px;background:var(--line);margin:6px 0}.meter i{display:block;height:100%;background:var(--pri);border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:64px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;font:800 15px Nunito,Arial,sans-serif;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lvl{width:100%;text-align:left;color:var(--fg);cursor:pointer;font:inherit}
+.opt{display:block;width:100%;min-height:48px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 14px;margin-bottom:8px;font:700 16px Nunito,Arial,sans-serif;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--pri);background:var(--soft)}
+.opt[aria-pressed="true"]::before{content:"✓ "}
+.word{cursor:pointer;border-radius:6px;padding:0 3px;background:none;border:0;color:inherit;font:inherit}
+.word.on{background:var(--hl)}
+.tabs{display:flex;border:2px solid var(--pri);border-radius:10px;overflow:hidden;margin:8px 0}
+.tabs button{flex:1;min-height:42px;border:0;background:transparent;color:var(--fg);font:700 14px Nunito,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--pri);color:var(--onpri)}
+.nav{display:flex;border-top:1.5px solid var(--line)}
+.nav button{flex:1;min-height:52px;border:0;background:transparent;color:var(--mute);font:700 13px Nunito,Arial,sans-serif;cursor:pointer}
+.nav button[aria-current="true"]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+.mic{width:110px;height:110px;border-radius:50%;border:0;background:var(--pri);color:var(--onpri);font:800 14px Nunito,Arial,sans-serif;display:block;margin:14px auto;cursor:pointer}
+.mic.rec{outline:4px solid var(--gold)}
+.wave{display:flex;gap:4px;justify-content:center;height:40px;align-items:center}.wave i{width:6px;background:var(--gold);border-radius:3px;height:10px}
+.rec-on .wave i{animation:w .6s ease-in-out infinite alternate}.rec-on .wave i:nth-child(2n){animation-delay:.2s}
+@keyframes w{to{height:36px}}
+@media (prefers-reduced-motion:reduce),:root[data-rm="1"]{.rec-on .wave i{animation:none;height:30px}}
+.cam{height:320px;border-radius:14px;background:linear-gradient(#cfd8d2,#a9b9af);position:relative;overflow:hidden}
+.door{position:absolute;left:80px;bottom:0;width:130px;height:250px;background:#8b6b45;border:4px solid #5d4527;border-radius:4px 4px 0 0}
+.tag{position:absolute;left:60px;top:18px;background:#fff;color:#17201b;border:2px solid var(--gold);border-radius:12px;padding:2px 18px;text-align:center;cursor:pointer;font:inherit}
+.tag .ar{font-size:34px;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;font-weight:700;font-size:14px;z-index:5}
+.toast[hidden]{display:none}
+.sw{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.sw input{width:24px;height:24px}
+input[type=range]{width:100%;accent-color:var(--pri)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.logo{width:110px;height:110px;border-radius:50%;background:var(--pri);color:var(--onpri);display:flex;align-items:center;justify-content:center;margin:18px auto 10px}.logo .ar{font-size:42px;line-height:1.2}
+.bad{color:var(--bad);text-decoration:underline}
+</style>
+</head>
+<body>
+<nav class="jump" id="jump" aria-label="Loncat ke layar"></nav>
+<main class="phone">
+
+<section class="scr" id="onboarding" aria-label="Layar 1 Onboarding">
+<div class="body" style="text-align:center">
+<div class="logo"><span class="ar" lang="ar">اِقْرَأْ</span></div>
+<h2 style="font-size:26px;color:var(--pri)">Iqra’ Ceria</h2>
+<p>Belajar membaca Arab, kata demi kata.</p>
+<label class="mute" for="kode" style="display:block;text-align:left;margin-top:18px">Kode kelas (dari guru)</label>
+<input id="kode" value="PBA-8B-2026" style="width:100%;box-sizing:border-box;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:700 16px Nunito,Arial,sans-serif;background:var(--card);color:var(--fg)">
+<button class="btn" data-go="beranda">Mulai belajar</button>
+<button class="btn alt" data-go="beranda">Coba dulu tanpa kode</button>
+<p class="mute" style="margin-top:18px">Tanpa email dan tanpa lokasi. Data belajar tersimpan di perangkat.</p>
+</div></section>
+
+<section class="scr" id="beranda" hidden aria-label="Layar 2 Beranda">
+<div class="bar"><span>Iqra’ Ceria</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<h2>Assalamu’alaikum, Rina</h2><p class="mute">Target hari ini: 2 dari 3 latihan</p><div class="meter"><i style="width:66%"></i></div>
+<div class="card gold" style="margin-top:12px"><span class="mute">Lanjutkan belajar</span><h2>Bacaan 1 · Al-Usrah</h2><div class="meter"><i style="width:40%"></i></div><button class="btn" data-go="baca" style="margin-top:6px">Lanjut</button></div>
+<div class="grid">
+<button class="tile" data-go="materi">Materi</button><button class="tile" data-go="pilih">Latihan</button>
+<button class="tile" data-go="ar">Kamus AR</button><button class="tile" data-go="progres">Progres</button></div>
+<div class="card" style="margin-top:12px;text-align:center"><span class="mute">Kata hari ini</span><div class="ar" lang="ar">أُسْرَةٌ</div><span class="mute">keluarga</span></div>
+</div>
+<div class="nav" data-nav="0"></div></section>
+
+<section class="scr" id="materi" hidden aria-label="Layar 3 Menu Materi">
+<div class="bar"><span>Menu Materi</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<div class="tabs" role="group" aria-label="Filter"><button aria-pressed="true">Semua</button><button aria-pressed="false">Berjalan</button><button aria-pressed="false">Selesai</button></div>
+<button class="card lvl row" data-go="baca"><span><b>Level 1 · Al-Usrah</b><br><span class="mute">3 bacaan · 12 kata</span><span class="meter" style="display:block;width:120px"><i style="width:80%"></i></span></span><span class="ar" lang="ar">الأُسْرَةُ</span></button>
+<button class="card lvl row" data-go="baca"><span><b>Level 2 · Al-Bayt</b><br><span class="mute">3 bacaan · 14 kata</span><span class="meter" style="display:block;width:120px"><i style="width:35%"></i></span></span><span class="ar" lang="ar">الْبَيْتُ</span></button>
+<button class="card lvl row" data-go="baca"><span><b>Level 3 · Al-Madrasah</b><br><span class="mute">4 bacaan · 16 kata</span><span class="meter" style="display:block;width:120px"><i style="width:0"></i></span></span><span class="ar" lang="ar">الْمَدْرَسَةُ</span></button>
+<button class="card lvl row" data-go="baca"><span><b>Level 4 · Al-Hiwayah</b><br><span class="mute">3 bacaan · 12 kata</span><span class="meter" style="display:block;width:120px"><i style="width:0"></i></span></span><span class="ar" lang="ar">الْهِوَايَةُ</span></button>
+</div><div class="nav" data-nav="1"></div></section>
+
+<section class="scr" id="baca" hidden aria-label="Layar 4 Halaman Materi">
+<div class="bar"><span>Bacaan 1 · Al-Usrah</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<div class="card" style="background:var(--card)" id="teks">
+<div class="ar" lang="ar"><button class="word" data-m="ini (perempuan)">هَذِهِ</button> <button class="word" data-m="keluargaku">أُسْرَتِي</button>.</div>
+<div class="ar" lang="ar"><button class="word" data-m="ayahku">أَبِي</button> <button class="word" data-m="namanya (laki-laki)">اسْمُهُ</button> <button class="word" data-m="Ahmad">أَحْمَدُ</button>.</div>
+<div class="ar" lang="ar"><button class="word" data-m="dia (laki-laki)">هُوَ</button> <button class="word" data-m="guru (laki-laki)">مُدَرِّسٌ</button>.</div>
+<div class="ar" lang="ar"><button class="word" data-m="ibuku">أُمِّي</button> <button class="word" data-m="namanya (perempuan)">اسْمُهَا</button> <button class="word" data-m="Fatimah">فَاطِمَةُ</button>.</div>
+<div class="ar" lang="ar"><button class="word" data-m="dia (perempuan)">هِيَ</button> <button class="word" data-m="dokter (perempuan)">طَبِيبَةٌ</button>.</div>
+</div>
+<div class="card gold" aria-live="polite" id="arti">Ketuk satu kata untuk melihat artinya.</div>
+<div class="tabs"><button id="play" aria-pressed="false">Putar audio</button><button id="trans" aria-pressed="false">Terjemah</button></div>
+<p class="mute" id="terj" hidden>Ini keluargaku. Ayahku bernama Ahmad. Dia seorang guru. Ibuku bernama Fatimah. Dia seorang dokter.</p>
+<button class="btn" data-go="pilih">Mulai latihan</button>
+</div><div class="nav" data-nav="1"></div></section>
+
+<section class="scr" id="pilih" hidden aria-label="Layar 5 Aktivitas Pilih Arti">
+<div class="bar"><span>Latihan: Pilih Arti</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<p class="mute">Soal 2 dari 5</p><div class="meter"><i style="width:40%"></i></div>
+<div class="card" style="text-align:center;background:var(--card)"><div class="ar" lang="ar" style="font-size:calc(var(--ar)*1.6)">أُخْتٌ</div><button class="btn alt" style="width:auto;padding:0 20px;margin:0" data-toast="Memutar suara: ukhtun">Dengar</button></div>
+<div id="opts"><button class="opt" aria-pressed="false">Saudara laki-laki</button><button class="opt" aria-pressed="false">Saudara perempuan</button><button class="opt" aria-pressed="false">Nenek</button></div>
+<button class="btn" data-go="rekam">Periksa jawaban</button>
+<button class="btn alt" data-toast="Petunjuk: ingat, tā’ marbūṭah sering menandai kata perempuan.">Butuh petunjuk?</button>
+</div></section>
+
+<section class="scr" id="rekam" hidden aria-label="Layar 6 Aktivitas Rekam Bacaan">
+<div class="bar"><span>Latihan: Rekam Bacaan</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body" id="recbox" style="text-align:center">
+<p class="mute">Baca kalimat ini dengan suara jelas.</p>
+<div class="card" style="background:var(--card)"><div class="ar" lang="ar" style="font-size:calc(var(--ar)*1.3)">أَنَا أُحِبُّ أُسْرَتِي.</div><span class="mute">Saya mencintai keluargaku.</span></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button class="mic" id="mic" aria-pressed="false">Ketuk untuk merekam</button>
+<button class="btn alt" data-toast="Memutar contoh bacaan">Dengar contoh dulu</button>
+<button class="btn" data-go="umpan">Selesai merekam</button>
+<p class="mute" style="margin-top:12px">Suara diproses di perangkat dan tidak disimpan. Ingin lewati latihan ini? Ketuk Selesai tanpa merekam.</p>
+</div></section>
+
+<section class="scr" id="umpan" hidden aria-label="Layar 7 Umpan Balik">
+<div class="bar"><span>Umpan Balik</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<div class="card gold" style="text-align:center"><div style="font:800 34px Nunito,Arial,sans-serif;color:var(--pri)">4 / 5</div>Barakallah! Hampir sempurna.</div>
+<div class="card" style="background:var(--card)"><b>Pilih arti: benar</b><br><span class="ar" lang="ar" style="font-size:22px">أُخْتٌ</span> = saudara perempuan<br><span class="mute">Contoh:</span> <span class="ar" lang="ar" style="font-size:20px">لِي أُخْتٌ صَغِيرَةٌ.</span><br><span class="mute">Saya punya seorang saudari yang masih kecil.</span></div>
+<div class="card" style="background:var(--card)"><b>Bacaanmu: 2 dari 3 kata tepat</b>
+<div class="ar" lang="ar" style="text-align:center"><span style="color:var(--pri)">✓ أَنَا</span> <span style="color:var(--pri)">✓ أُحِبُّ</span> <span class="bad">✗ أُسْرَتِي</span></div>
+<span class="mute">Perhatikan harakat awal: dhammah (u), bukan fathah (a).</span></div>
+<button class="btn alt" data-toast="Memutar contoh: usratī">Dengar contoh</button>
+<button class="btn" data-go="rekam">Coba lagi</button>
+<button class="btn alt" data-go="progres">Selesai, lihat progres</button>
+</div></section>
+
+<section class="scr" id="progres" hidden aria-label="Layar 8 Profil dan Progres">
+<div class="bar"><span>Profil dan Progres</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<div class="row" style="justify-content:flex-start;margin-bottom:12px"><div style="width:52px;height:52px;border-radius:50%;background:var(--gold);color:#17201b;font:800 22px Nunito,Arial,sans-serif;display:flex;align-items:center;justify-content:center">R</div><div><b>Rina</b><br><span class="mute">Kelas VIII-B · Level 2</span></div></div>
+<div class="grid"><div class="card" style="text-align:center"><b style="font-size:24px">42</b><br><span class="mute">kata dikuasai</span></div><div class="card" style="text-align:center"><b style="font-size:24px">76%</b><br><span class="mute">akurasi bacaan</span></div></div>
+<div class="card" style="background:var(--card)">
+<div class="row"><span>Al-Usrah</span><b>80%</b></div><div class="meter"><i style="width:80%"></i></div>
+<div class="row"><span>Al-Bayt</span><b>35%</b></div><div class="meter"><i style="width:35%"></i></div>
+<div class="row"><span>Al-Madrasah</span><b>0%</b></div><div class="meter"><i style="width:0"></i></div></div>
+<div class="card gold"><b>Lencana:</b> 5 hari beruntun, Pembaca Teliti</div>
+<button class="btn alt" data-toast="Pilihan: ekspor atau hapus data saya">Ekspor atau hapus data saya</button>
+</div><div class="nav" data-nav="2"></div></section>
+
+<section class="scr" id="aksesibilitas" hidden aria-label="Layar 9 Pengaturan Aksesibilitas">
+<div class="bar"><span>Pengaturan Aksesibilitas</span><button data-go="beranda">Tutup</button></div>
+<div class="body">
+<div class="card" style="text-align:center;background:var(--card)"><span class="mute">Pratinjau huruf Arab</span><div class="ar" lang="ar">أُسْرَتِي</div></div>
+<label for="sz"><b>Ukuran huruf Arab</b> <span class="mute" id="szv">26 pt</span></label>
+<input type="range" id="sz" min="20" max="40" value="26">
+<p style="margin-top:12px"><b>Tema</b></p>
+<div class="tabs" id="tema"><button data-t="auto" aria-pressed="true">Otomatis</button><button data-t="light" aria-pressed="false">Terang</button><button data-t="dark" aria-pressed="false">Gelap</button></div>
+<label class="sw"><span>Kontras tinggi</span><input type="checkbox" id="hc"></label>
+<label class="sw"><span>Tampilkan harakat</span><input type="checkbox" id="hk" checked></label>
+<label class="sw"><span>Kurangi animasi</span><input type="checkbox" id="rm"></label>
+<label class="sw"><span>Teks alternatif untuk pembaca layar</span><input type="checkbox" checked></label>
+</div><div class="nav" data-nav="3"></div></section>
+
+<section class="scr" id="ar" hidden aria-label="Layar 10 Kamus Benda AR">
+<div class="bar"><span>Kamus Benda (AR)</span><button data-go="aksesibilitas">Atur</button></div>
+<div class="body">
+<div class="cam" id="cam"><div class="door" role="img" aria-label="Benda terdeteksi: pintu"></div>
+<button class="tag" data-toast="Memutar suara: bābun"><div class="ar" lang="ar">بَابٌ</div><span style="font-size:13px">pintu · ketuk untuk suara</span></button></div>
+<div class="tabs"><button aria-pressed="true">AR</button><button aria-pressed="false" data-toast="Mode daftar gambar: tanpa kamera">Daftar gambar</button></div>
+<div class="card"><b>Arahkan kamera ke benda di rumah.</b><br><span class="mute">Kamera aktif hanya di layar ini. Foto tidak disimpan.</span></div>
+<button class="btn alt" data-toast="Disimpan ke kamusku">Simpan ke kamusku</button>
+<button class="btn" data-go="beranda">Kembali ke beranda</button>
+</div></section>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+const ids=["onboarding","beranda","materi","baca","pilih","rekam","umpan","progres","aksesibilitas","ar"];
+const names=["Onboarding","Beranda","Menu Materi","Halaman Materi","Pilih Arti","Rekam Bacaan","Umpan Balik","Progres","Aksesibilitas","Kamus AR"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const jump=$("#jump");
+ids.forEach((id,i)=>{const b=document.createElement("button");b.textContent=i+1;b.title=names[i];b.setAttribute("aria-label","Layar "+(i+1)+": "+names[i]);b.onclick=()=>go(id);jump.appendChild(b)});
+$$(".nav").forEach(n=>{[["Beranda","beranda"],["Materi","materi"],["Progres","progres"],["Atur","aksesibilitas"]].forEach(([l,t],i)=>{const b=document.createElement("button");b.textContent=l;b.dataset.go=t;if(i==+n.dataset.nav)b.setAttribute("aria-current","true");n.appendChild(b)})});
+function show(id){if(!ids.includes(id))id="onboarding";$$(".scr").forEach(s=>s.hidden=s.id!==id);$$("#jump button").forEach((b,i)=>b.setAttribute("aria-current",ids[i]===id));window.scrollTo(0,0)}
+function go(id){try{location.hash=id}catch(e){}show(id)}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"onboarding");
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const t=e.target.closest("[data-toast]");if(t)toast(t.dataset.toast)});
+$$(".word").forEach(w=>w.onclick=()=>{$$(".word").forEach(x=>x.classList.remove("on"));w.classList.add("on");$("#arti").innerHTML='<b class="ar" lang="ar" style="font-size:22px">'+w.innerHTML+'</b> = '+w.dataset.m});
+$("#play").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.textContent=on?"Jeda audio":"Putar audio";if(on)toast("Audio berjalan, kata disorot saat diketuk")};
+$("#trans").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);$("#terj").hidden=!on};
+$$("#opts .opt").forEach(o=>o.onclick=()=>{$$("#opts .opt").forEach(x=>x.setAttribute("aria-pressed","false"));o.setAttribute("aria-pressed","true")});
+$("#mic").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.classList.toggle("rec",on);$("#recbox").classList.toggle("rec-on",on);b.textContent=on?"Merekam… ketuk untuk berhenti":"Ketuk untuk merekam"};
+$$(".tabs").forEach(t=>{if(t.id==="tema"||t.querySelector("#play"))return;t.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")}))});
+const root=document.documentElement;
+$("#sz").oninput=e=>{root.style.setProperty("--ar",e.target.value+"px");$("#szv").textContent=e.target.value+" pt"};
+$$("#tema button").forEach(b=>b.onclick=()=>{$$("#tema button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");b.dataset.t==="auto"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",b.dataset.t)});
+$("#hc").onchange=e=>e.target.checked?root.setAttribute("data-hc","1"):root.removeAttribute("data-hc");
+$("#rm").onchange=e=>e.target.checked?root.setAttribute("data-rm","1"):root.removeAttribute("data-rm");
+const orig=new Map();
+$("#hk").onchange=e=>{const strip=!e.target.checked;$$(".ar").forEach(el=>{el.querySelectorAll("*").length?[...el.childNodes].forEach(n=>fix(n,strip)):fix(el.firstChild,strip)})};
+function fix(n,strip){if(!n)return;if(n.nodeType===3){if(strip){if(!orig.has(n))orig.set(n,n.textContent);n.textContent=n.textContent.replace(/[\u064B-\u0652]/g,"")}else if(orig.has(n))n.textContent=orig.get(n)}else if(n.childNodes)[...n.childNodes].forEach(c=>fix(c,strip))}
+</script>
+</body>
+</html>
